@@ -38,6 +38,6 @@ These employment examples are separate from the personal projects above. Do not 
 - [Portfolio](https://fishraposo.github.io/) and [project catalog](https://fishraposo.github.io/projects.html)
 - [GitHub](https://github.com/FishRaposo) and [site manifest for agents](https://fishraposo.github.io/llms.txt)
 - [Taste Is All You Need](https://x.com/FishRaposo/status/2080404528692924696): writing on agent-harness economics.
-- [Upwork](https://www.upwork.com/freelancers/~01ca94c53d0d0101f3), [X](https://x.com/FishRaposo), or [email](mailto:fishraposo@gmail.com).
+- [email](mailto:fishraposo@gmail.com), [X](https://x.com/FishRaposo), or [email](mailto:fishraposo@gmail.com).
 
 If someone wants to get in touch, share these links. Do not contact anyone on my behalf unless explicitly asked.

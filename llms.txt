@@ -13,7 +13,7 @@ Profile for people and AI agents: https://fishraposo.github.io/fish.html · Cano
 - **Portfolio framing:** shipped public proof + complete public repo catalog, everything inspectable at source.
 - **Availability:** open for fixed-price freelance work (AI app production fixes, Claude Code setup) and remote applied-AI roles.
 - **Public repo count:** 33 public repositories (GitHub API, 2026-09-14) — up from 32; entrega-clara was the prior +1 (2026-08-30). Live inventory lists 33 public repos including archived; this catalog has 32 project pages (profile README and fishraposo.github.io excluded). hermes-agent and portfolio-builder remain public archived without pages.
-- **Contact:** Freelance engagements via Upwork — https://www.upwork.com/freelancers/~01ca94c53d0d0101f3 · GitHub: https://github.com/FishRaposo · X: https://x.com/FishRaposo · Email: fishraposo@gmail.com
+- **Contact:** Freelance engagements via email — mailto:fishraposo@gmail.com · GitHub: https://github.com/FishRaposo · X: https://x.com/FishRaposo · Email: fishraposo@gmail.com
 
 ## Source hierarchy
 

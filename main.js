@@ -76,7 +76,7 @@
     '      <a href="' + rootPrefix + 'projects.html">Projects</a>',
     '      <a href="' + rootPrefix + 'fish.html">About</a>',
     '      <a href="' + rootPrefix + 'index.html#games">Games</a>',
-    '      <a href="https://www.upwork.com/freelancers/~01ca94c53d0d0101f3" target="_blank" rel="noopener">Upwork</a>',
+    '      <a href="mailto:fishraposo@gmail.com" target="_blank" rel="noopener">email</a>',
     '      <a href="https://github.com/FishRaposo" target="_blank" rel="noopener">GitHub</a>',
     '      <a href="https://x.com/FishRaposo" target="_blank" rel="noopener">X</a>',
     '      <a href="mailto:fishraposo@gmail.com">Email</a>',
