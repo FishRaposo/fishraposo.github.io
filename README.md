@@ -54,3 +54,6 @@ Automatically deploys to GitHub Pages on every push to `main` via `.github/workf
 ## License
 
 MIT
+---
+
+Built by [Vinícius Raposo](https://fishraposo.github.io) — more work, and contact for fixed-price engagements.
