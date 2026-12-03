@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case study: a real defect found by my own tool — Vinícius Raposo</title>
+<meta name="description" content="Rescue Scanner, run against six real repositories, found a genuine undocumented-environment defect in my own agenttrace repo. Fixed in public commit be04ffe; re-scan clean.">
+<link rel="stylesheet" href="../styles.css"><link rel="canonical" href="https://fishraposo.github.io/projects/rescue-scanner-case-study.html">
+<meta property="og:title" content="My own tool found a real bug in my own repo">
+<meta property="og:description" content="Six real repositories scanned. One genuine defect. Public fix commit. Clean re-scan.">
+<meta property="og:image" content="https://fishraposo.github.io/og-image.png">
+</head><body><a href="#main-content" class="skip-link">Skip to content</a><div class="bg-gradient"></div><div class="bg-grid"></div><div class="container">
+<header class="header"><div class="header-content"><a href="../index.html" class="brand"><p class="brand-name">Vinícius Raposo</p><p class="brand-title">Applied AI Reliability Engineer</p><p class="brand-tagline">AI systems you can leave on without babysitting.</p></a><nav class="nav"><a href="../index.html" class="nav-link">Home</a><a href="../projects.html" class="nav-link active">Projects</a><a href="https://github.com/FishRaposo/rescue-scanner" class="nav-link" target="_blank" rel="noopener">GitHub</a></nav></div></header>
+<main id="main-content">
+<section class="page-hero"><div class="badge">Case study · Rescue Scanner</div>
+<h1 class="page-title"><span class="gradient-text">My own tool found a real defect in my own repo</span></h1>
+<p class="page-subtitle">Not a fixture. Not a planted bug. A genuine missing-configuration defect in <code>agenttrace</code>, found by <code>rescue-scanner</code>, fixed in a public commit, and re-scanned clean today.</p>
+<div class="hero-actions" style="justify-content:center"><a class="btn-primary" href="https://github.com/FishRaposo/agenttrace/commit/be04ffed2a">The fix commit</a><a class="btn-secondary" href="https://fishraposo.github.io/rescue-scanner/">Live report demo</a><a class="btn-secondary" href="https://github.com/FishRaposo/rescue-scanner/blob/main/docs/CASE_STUDY.md">Full case study</a></div></section>
+
+<section class="section"><div class="section-header"><div><h2>The setup</h2></div></div>
+<p class="page-description">On 2026-11-19 I ran the scanner against <strong>six real public repositories</strong> instead of only the bundled fixtures. Real code disagrees with you: it contains patterns you did not imagine, and it is the fastest way to find out whether a rule measures a defect or merely recognises a shape.</p></section>
+
+<section class="section"><div class="section-header"><div><h2>The finding</h2></div></div>
+<p class="page-description">On <code>agenttrace</code>, the <code>env-misconfig</code> rule flagged five environment variables read by the dashboard but never documented in <code>.env.example</code>:</p>
+<ul class="project-highlights">
+<li><code>NEXT_PUBLIC_API_URL</code></li>
+<li><code>NEXT_PUBLIC_DEMO_MODE</code></li>
+<li><code>NEXT_STATIC_EXPORT</code></li>
+<li><code>NEXT_BASE_PATH</code></li>
+<li><code>NEXT_DIST_DIR</code></li>
+</ul>
+<p class="page-description">Individually trivial. Collectively the exact class of defect that costs a new contributor an afternoon: the app runs locally, fails in a build, and the file that is supposed to explain the environment omits half of it.</p></section>
+
+<section class="section"><div class="section-header"><div><h2>The fix</h2></div></div>
+<p class="page-description">Fixed the same day in <a href="https://github.com/FishRaposo/agenttrace/commit/be04ffed2a">commit <code>be04ffe</code></a> — seven added lines in <code>.env.example</code>, nothing else. Public, inspectable, attributed.</p></section>
+
+<section class="section"><div class="section-header"><div><h2>The re-scan</h2></div></div>
+<p class="page-description">Run again on 2026-12-03 against the same repository:</p>
+<pre><code>rescue-scanner 0.1.0 — agenttrace
+findings: 0 high / 0 medium / 0 low</code></pre>
+<p class="page-description">Re-runnable by anyone: <code>npm ci &amp;&amp; npm run scan -- /path/to/agenttrace</code>.</p></section>
+
+<section class="section"><div class="section-header"><div><h2>What went wrong (the honest part)</h2></div></div>
+<p class="page-description">The first version of the scanner was wrong about real code, three times over, and those defects are logged in the repository's issue register rather than quietly patched:</p>
+<ul class="project-highlights">
+<li><strong>Env-backed localhost defaults</strong> — URL literals, parse bases and <code>http://${…}</code> builders were flagged as deploy misconfigurations, roughly 50 findings across the six repos. Fixed at <code>eb91285</code>.</li>
+<li><strong>Test-harness environment keys</strong> — keys used only by test tooling were reported as deploy requirements.</li>
+<li><strong>Commented declarations</strong> — discovered while applying the agenttrace fix: <code># KEY=</code> lines were not parsed, so correctly documented keys still flagged. Same fix commit.</li>
+</ul>
+<p class="page-description">One further finding — <code>missing-auth-check</code> on a demo admin page in <code>entrega-clara</code> — was judged to be <em>inside a documented blind spot</em> rather than a defect. That rule cannot see header-based demo identities, and the rule documentation says so.</p></section>
+
+<section class="section"><div class="section-header"><div><h2>What this proves</h2></div></div>
+<ul class="project-highlights">
+<li>An eight-rule analyzer produces evidence a developer can act on: file, line, evidence and a patch.</li>
+<li>The loop closes — defect found, fixed in a public commit, re-scan clean.</li>
+<li>False positives are treated as defects in the tool, registered and fixed, not explained away.</li>
+</ul></section>
+
+<section class="section"><div class="section-header"><div><h2>What it does not prove</h2></div></div>
+<p class="page-description">This is a source-level engineering review. It does not probe a running deployment, cannot see your database, and is not a penetration test or a security certification. Findings are heuristics over source text: the tool can miss a real defect and can flag safe code, and every rule states where it is blind.</p>
+<p class="page-description"><a href="mailto:fishraposo@gmail.com">Run it on your repository</a> — fixed price, written report, findings you can verify yourself.</p></section>
+</main>
+<footer class="footer"><div class="footer-content"><div><p class="footer-brand-name">Vinícius Raposo</p><p class="footer-brand-title">AI systems you can leave on without babysitting.</p><p class="footer-brand-tagline">Built for work where wrong answers are expensive.</p></div><nav class="footer-nav"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="https://github.com/FishRaposo" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/FishRaposo" target="_blank" rel="noopener">X</a></nav></div><p class="footer-copyright">&copy; 2026 Vinícius Raposo. All rights reserved.</p></footer>
+</div><script src="../main.js"></script></body></html>
