@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case study: I audited my own gateway and published the failures — Vinícius Raposo</title>
+<meta name="description" content="Twelve probes against my own LLM gateway: three exploitable gaps found and fixed with regression tests, five documented and left open, including the admission that one fix is a clamp.">
+<link rel="stylesheet" href="../styles.css"><link rel="canonical" href="https://fishraposo.github.io/projects/llm-gateway-case-study.html">
+<meta property="og:title" content="I audited my own gateway and published the failures">
+<meta property="og:description" content="12 probes. 3 exploitable gaps fixed with tests. 5 left open, including a fix that is only a clamp.">
+<meta property="og:image" content="https://fishraposo.github.io/og-image.png">
+</head><body><a href="#main-content" class="skip-link">Skip to content</a><div class="bg-gradient"></div><div class="bg-grid"></div><div class="container">
+<header class="header"><div class="header-content"><a href="../index.html" class="brand"><p class="brand-name">Vinícius Raposo</p><p class="brand-title">Applied AI Reliability Engineer</p><p class="brand-tagline">AI systems you can leave on without babysitting.</p></a><nav class="nav"><a href="../index.html" class="nav-link">Home</a><a href="../projects.html" class="nav-link active">Projects</a><a href="https://github.com/FishRaposo/llm-gateway" class="nav-link" target="_blank" rel="noopener">GitHub</a></nav></div></header>
+<main id="main-content">
+<section class="page-hero"><div class="badge">Case study · LLM Gateway</div>
+<h1 class="page-title"><span class="gradient-text">I audited my own gateway and published the failures</span></h1>
+<p class="page-subtitle">Twelve probes across auth, secret handling, request validation, error paths and bill exposure. Three exploitable gaps found and fixed with regression tests. Five documented and left open — including the admission that one of the fixes is a clamp, not a guarantee.</p>
+<div class="hero-actions" style="justify-content:center"><a class="btn-primary" href="https://fishraposo.github.io/llm-gateway-audit/">Read the audit</a><a class="btn-secondary" href="https://github.com/FishRaposo/llm-gateway/blob/main/docs/audit/REPORT.md">Source of record</a><a class="btn-secondary" href="https://github.com/FishRaposo/llm-gateway/blob/main/docs/audit/eval-set.json">Eval set</a></div></section>
+
+<section class="section"><div class="section-header"><div><h2>Why audit your own product</h2></div></div>
+<p class="page-description">A gateway sits in front of every model call, which makes it the highest-leverage place to be wrong: one bad default key exposes everything behind it, one unvalidated field becomes a silent data drop, and one optimistic budget reservation turns a spend ceiling into a suggestion. I wrote the gateway, so I knew where to look — and I published what I found, fixed or not.</p></section>
+
+<section class="section"><div class="section-header"><div><h2>Fixed, each with a test that fails without the fix</h2></div></div>
+<ul class="project-highlights">
+<li><strong>F1 · HIGH — a public default admin credential was accepted in production.</strong> Nothing outside test mode stopped it. Now the default is refused unless explicitly configured for a test environment.</li>
+<li><strong>F2 · HIGH — request fields were never validated, and <code>tool</code>-role messages were dropped in silence.</strong> A malformed request could pass through while quietly losing part of its conversation. Both are now validated and rejected with a typed error.</li>
+<li><strong>F3 · HIGH — budget admission reserved the input cost only.</strong> A request could be admitted on a budget that could not cover its own completion, so concurrent requests overshot the ceiling. Reservation now prices input and output.</li>
+</ul>
+<p class="page-description">Each fix ships with a regression test, so the gap cannot reopen quietly.</p></section>
+
+<section class="section"><div class="section-header"><div><h2>Left open, on purpose</h2></div></div>
+<ul class="project-highlights">
+<li><strong>D5 · MED — my own F3 fix is a clamp, not a guarantee.</strong> Reservation uses the catalogue's <code>maxOutputTokens</code>, so a client declaring a value above the catalogue reserves only the ceiling. If the provider honours the larger value, one in-flight request per key can overshoot before settlement records the real spend. The honest fix is to reject declarations above the catalogue, or size the catalogue to the provider's real limit.</li>
+<li><strong>D1 · MED —</strong> provider error bodies flow verbatim into the client-facing 502 and the persisted audit column.</li>
+<li><strong>D2 · MED —</strong> operational YAML (<code>routing</code>, <code>policy</code>, <code>budgets</code>) is validated with <code>z.any()</code>, so malformed config loads fine and misbehaves at request time.</li>
+<li><strong>D3 · LOW-MED —</strong> <code>/metrics</code> and <code>/health</code> are unauthenticated, and CORS is a wildcard.</li>
+<li><strong>D4 · LOW —</strong> the global-spend check scans the Redis keyspace per request, and the check is advisory-only.</li>
+</ul></section>
+
+<section class="section"><div class="section-header"><div><h2>What this proves</h2></div></div>
+<ul class="project-highlights">
+<li>An audit is only credible if it publishes the findings it did not fix.</li>
+<li>Twelve probes, each paired with its pre-fix behaviour and the behaviour expected after the fix, in a machine-readable eval set.</li>
+<li>The engineering judgement to tell a fix apart from a clamp — and to say which one you shipped.</li>
+</ul></section>
+
+<section class="section"><div class="section-header"><div><h2>What it does not prove</h2></div></div>
+<p class="page-description">This is an engineering review of one codebase, not a penetration test and not a security certification. The five open findings are real and listed; nothing here claims they are closed. The gateway is a personal open-source build with no hosted deployment.</p>
+<p class="page-description"><a href="mailto:fishraposo@gmail.com">Want this run against your AI stack?</a> — written findings, each with the test that pins it.</p></section>
+</main>
+<footer class="footer"><div class="footer-content"><div><p class="footer-brand-name">Vinícius Raposo</p><p class="footer-brand-title">AI systems you can leave on without babysitting.</p><p class="footer-brand-tagline">Built for work where wrong answers are expensive.</p></div><nav class="footer-nav"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="https://github.com/FishRaposo" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/FishRaposo" target="_blank" rel="noopener">X</a></nav></div><p class="footer-copyright">&copy; 2026 Vinícius Raposo. All rights reserved.</p></footer>
+</div><script src="../main.js"></script></body></html>
