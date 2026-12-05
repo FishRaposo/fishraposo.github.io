@@ -1,4 +1,4 @@
-/* Vinícius Raposo — AI systems you can leave on without babysitting
+/* Vinícius Raposo — AI systems that can prove they are right
  * Main JavaScript file
  */
 
@@ -16,7 +16,7 @@
     '    <a href="' + rootPrefix + 'index.html" class="brand">',
     '      <p class="brand-name">Vinícius Raposo</p>',
     '      <p class="brand-title">Applied AI Reliability Engineer</p>',
-    '      <p class="brand-tagline">AI systems you can leave on without babysitting.</p>',
+    '      <p class="brand-tagline">AI systems that can prove they are right.</p>',
     '    </a>',
     '    <button class="btn-hamburger" aria-label="Toggle navigation" aria-expanded="false">',
     '      <span class="hamburger-line"></span>',
@@ -68,7 +68,7 @@
     '  <div class="footer-content">',
     '    <div>',
     '      <p class="footer-brand-name">Vinícius Raposo</p>',
-    '      <p class="footer-brand-title">AI systems you can leave on without babysitting.</p>',
+    '      <p class="footer-brand-title">AI systems that can prove they are right.</p>',
     '      <p class="footer-brand-tagline">Built for work where wrong answers are expensive.</p>',
     '    </div>',
     '    <nav class="footer-nav" aria-label="Footer">',

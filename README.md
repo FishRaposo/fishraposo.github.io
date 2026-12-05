@@ -1,6 +1,6 @@
-# Vinícius Raposo — AI systems you can leave on without babysitting
+# Vinícius Raposo — AI systems that can prove they are right
 
-> AI systems you can leave on without babysitting.
+> AI systems that can prove they are right.
 > Built for work where wrong answers are expensive.
 > Applied AI Reliability Engineer.
 
