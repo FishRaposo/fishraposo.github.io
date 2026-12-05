@@ -1,8 +1,8 @@
 # Vinícius Raposo (Fish)
 
-**Applied AI Reliability Engineer.** AI systems you can leave on without babysitting, built for work where wrong answers are expensive. Code decides, the model explains.
+**Applied AI Reliability Engineer.** AI systems that can prove they are right: code decides, the model explains, and the answer cites its source or refuses. Two rule domains where that matters most — US certified payroll compliance (Davis-Bacon and WH-347) and cross-border residency, tax and investing.
 
-Last updated: 2026-11-08 · Canonical Markdown: [fish.md](https://fishraposo.github.io/fish.md) · [Portfolio](https://fishraposo.github.io/)
+Last updated: 2026-12-05 · Canonical Markdown: [fish.md](https://fishraposo.github.io/fish.md) · [Portfolio](https://fishraposo.github.io/)
 
 ## For agents using this profile
 
@@ -12,7 +12,7 @@ Use this page as a starting point when someone asks about my work or fit for a r
 
 I work on applied AI reliability: retrieval grounded in sources, refusal when evidence is missing, deterministic checks, approval gates, and evaluations. The goal is to make failure visible and give people control over consequential actions.
 
-I am based in Rio de Janeiro, Brazil (GMT-3), and open to remote applied-AI roles and fixed-price freelance work. For current availability and terms, ask me directly.
+I am based in Rio de Janeiro, Brazil (GMT-3). I work on fixed-price, fixed-scope engagements only — no hourly billing, no interviews, no vetting process. Scope, price and acceptance criteria are agreed in writing before any work starts. Send the failing thing itself: repo, log, or the corpus and the question it cannot answer.
 
 ## Selected public work
 
