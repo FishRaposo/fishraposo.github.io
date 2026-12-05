@@ -80,12 +80,12 @@ Also game work: **material-progression** (NeoForge Minecraft mod, Java; local 0.
 - **mini-agent** — Consolidated into ARIA; archived on GitHub — https://fishraposo.github.io/projects/mini-agent.html — https://github.com/FishRaposo/mini-agent
 - **operator-shared-core** — Archived reference; foundation library of the retired operator-systems family — https://fishraposo.github.io/projects/operator-shared-core.html — https://github.com/FishRaposo/operator-shared-core
 - **operator-systems-template** — Consolidated into operator-shared-core; archived on GitHub — https://fishraposo.github.io/projects/operator-systems-template.html — https://github.com/FishRaposo/operator-systems-template
-- **palindrome-checker** — Archived reference; archived on GitHub — https://fishraposo.github.io/projects/palindrome-checker.html — https://github.com/FishRaposo/palindrome-checker
+- **palindrome-checker** — Archived reference; archived on GitHub — https://fishraposo.github.io/projects/palindrome-checker.html — 
 - **personal-knowledge-base-os** — Supporting system; Python + TypeScript; offline-first graph, retrieval, vault, watcher, SSE, and flashcard proof — https://fishraposo.github.io/projects/personal-knowledge-base-os.html — https://github.com/FishRaposo/personal-knowledge-base-os
 - **rag-evaluation-lab** — Consolidated into EvalForge; archived on GitHub — https://fishraposo.github.io/projects/rag-evaluation-lab.html — https://github.com/FishRaposo/rag-evaluation-lab
 - **real-time-analytics-stack** — Archived reference; off-direction backend stack — https://fishraposo.github.io/projects/real-time-analytics-stack.html — https://github.com/FishRaposo/real-time-analytics-stack
 - **ruler-and-vibes** — Personal model-evaluation kit: 759 test forms across 40 categories; MIT — https://fishraposo.github.io/projects/ruler-and-vibes.html — https://github.com/FishRaposo/ruler-and-vibes
-- **super-study** — Archived reference; archived on GitHub — https://fishraposo.github.io/projects/super-study.html — https://github.com/FishRaposo/super-study
+- **super-study** — Archived reference; archived on GitHub — https://fishraposo.github.io/projects/super-study.html — 
 - **WCP-Compliance-Agent-V2** — Archived reference; archived on GitHub — https://fishraposo.github.io/projects/wcp-compliance-agent-v2.html — https://github.com/FishRaposo/WCP-Compliance-Agent-V2
 - **WCP-Compliance-Agent-V3** — Archived reference; archived on GitHub — https://fishraposo.github.io/projects/wcp-compliance-agent-v3.html — https://github.com/FishRaposo/WCP-Compliance-Agent-V3
 - **WCP-Compliance-Agent-V5** — Profile pin — https://fishraposo.github.io/projects/wcp-compliance-agent-v5.html — https://github.com/FishRaposo/WCP-Compliance-Agent-V5
